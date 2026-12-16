@@ -1,0 +1,13 @@
+name: NiAlCr_demo
+outdir: demo_out
+elements: [NI, AL, CR]
+sources:
+  - binaries/AL-NI.tdb
+  - binaries/CR-NI.tdb
+  - binaries/AL-CR.tdb
+composition:
+  x: {NI: 0.75, AL: 0.15, CR: 0.10}
+phases: [FCC_A1, L12_FCC, BCC_A2, B2, LIQUID]
+temperatures_C: {start: 800, stop: 1500, step: 50}
+check_temperatures_C: [1000, 1200]
+section: {elements: [NI, AL, CR], T_C: 1000, step: 0.1, reference_tdb: "pycalphad:alcrni.tdb"}

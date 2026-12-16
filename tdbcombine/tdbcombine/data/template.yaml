@@ -1,0 +1,51 @@
+# tdbcombine config. Fill in every line marked EDIT, then run:   tdbcombine run this_file.yaml
+# Paths are relative to this file. Lines starting with # are comments.
+
+name: MySystem                       # EDIT: short name; used for output file names
+outdir: results                      # folder the results go into (created if missing)
+purpose: >-                          # EDIT: one sentence; goes into the literature-search prompt
+  Phase stability of my alloy between 700 and 1400 C
+
+# ---- Which elements --------------------------------------------------------------------------
+elements: [NI, CO, CR, AL]           # EDIT: every element in your alloy (upper or lower case is fine)
+
+# Optional, for alloys with one main element (or a few) and small additions:
+# base: [NI, CO, CR]                 # main elements: all their binaries and ternaries are used
+# solutes: [AL, TI, W]               # minor additions: only their binaries with the base elements are used
+# pairs: [AL-TI]                     # solute-solute pairs you also want (for example Al-Ti for gamma-prime)
+# Leave base/solutes out for a concentrated alloy: then every subsystem the files provide is used.
+
+# ---- Your thermodynamic database files (.tdb) ------------------------------------------------
+# Put the most trusted file FIRST: where two files describe the same subsystem, the first one wins.
+# Files exported from Thermo-Calc are repaired automatically when they are read.
+sources:                             # EDIT
+  - databases/NiCoCrAl_assessment.tdb
+  - databases/NiTi_binary.tdb
+
+# If two files call the same phase by different names, map them here (OLD=NEW):
+# merges: [SIGMA_SGTE=SIGMA]
+
+# ---- Alloy composition -----------------------------------------------------------------------
+composition:                         # EDIT: either weight percent (one element may be "bal")...
+  wt: {NI: bal, CO: 20, CR: 15, AL: 3}
+#  x: {NI: 0.6, CO: 0.2, CR: 0.15, AL: 0.05}   # ...or mole fractions (they are normalized)
+
+# ---- What to calculate -----------------------------------------------------------------------
+temperatures_C: {start: 700, stop: 1400, step: 25}   # phase fractions vs temperature
+# phases: [FCC_A1, FCC_L12, BCC_A2, LIQUID, SIGMA]   # optional: only these phases (faster, fewer failures).
+                                                     # Leave out to use every phase in the combined database.
+check_temperatures_C: [800, 1100]   # confidence + driving forces are reported at these temperatures
+# check_phases: [SIGMA, MU_PHASE]   # phases you expect but that may not form: how far from forming are they?
+
+# Optional isothermal section with confidence markers (three elements; the rest held fixed):
+# section:
+#   elements: [NI, AL, CR]
+#   T_C: 1000
+#   step: 0.1                        # 0.1 is quick; 0.05 is finer but about 4x slower
+#   fixed: {CO: 0.2}                 # mole fractions of the other elements
+#   reference_tdb: databases/full_assessment.tdb   # optional: a database to compare against
+
+# Optional: published phase fractions to overlay on the plot (CSV with columns T_C, phase, mole_fraction):
+# reference:
+#   csv: literature/phase_fractions.csv
+#   label: Smith et al. 2023 (Thermo-Calc)

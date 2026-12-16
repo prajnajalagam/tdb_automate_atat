@@ -1,0 +1,36 @@
+# GRX-810 (Smith et al., Nature 617, 513 (2023)) assembled from open assessments and compared with the paper's
+# Thermo-Calc TCNI8 prediction (Fig. 1a, digitized). Run:  python3 -m tdbcombine.run examples/grx810/grx810.yaml
+name: GRX810_SGTE
+outdir: run_sgte
+purpose: GRX-810 (NiCoCr + W, Re, Nb, Al, Ti, C) phase stability at 750-1450 C; carbides, sigma and mu
+base: [NI, CO, CR]
+solutes: [AL, W, RE, NB, TI, C]
+pairs: [NB-C, TI-C, W-C]
+merges: [SIGMA_SGTE=SIGMA]
+sources:            # most trusted first (see SOURCES.md)
+  - sources/sgte/unary50_bengt.tdb        # SGTE unary 5.0 for every element (Hallstedt 2025, mmc4)
+  - sources/AlCoCrNi_Liu2016.tdb
+  - sources/CoCrW.tdb
+  - sources/MoNiW.tdb
+  - sources/CrMoNiRe.tdb
+  - sources/CoCrTi.tdb
+  - sources/CoCrC.tdb
+  - sources/COST507.tdb
+  # binaries still missing, from the SGTE collection (Hallstedt 2025, mmc3); see sources/sgte/SGTE_PICKS.md
+  - sources/sgte/NbC-16Pen.tdb
+  - sources/sgte/NiC-22Oik.tdb
+  - sources/sgte/WC-93Jon-LB.tdb
+  - sources/sgte/CoNb-22Wei.tdb
+  - sources/sgte/CoRe-24Per.tdb
+  - sources/sgte/CrNb-18Jia.tdb
+  - sources/sgte/NbNi-23Sun.tdb
+  - sources/sgte/NiTi-22Sun.tdb
+composition:
+  wt: {NI: bal, CO: 33, CR: 29, W: 3.0, RE: 1.5, NB: 0.75, AL: 0.3, TI: 0.25, C: 0.05}
+temperatures_C: {start: 750, stop: 1450, step: 50}
+check_phases: [SIGMA, MU_PHASE, LAVES_C14, M23C6]
+check_temperatures_C: [750, 800, 1093]
+reference:
+  csv: fig1a_digitized.csv
+  label: Thermo-Calc TCNI8 (Smith et al. 2023)
+  phase_map: {carbide_MC: MC, liquid: LIQUID, sigma: SIGMA, mu: MU, Y2O3: Y2O3}

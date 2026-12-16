@@ -1,0 +1,55 @@
+# Sources we treat as reliable for CALPHAD assessments and data, in the order to search them.
+# Edit freely: this file drives search_prompt.py. "access" says what an agent may do automatically.
+tdb_sources:
+  - name: SGTE collection of binary datasets (Hallstedt 2025)
+    url: https://doi.org/10.1016/j.calphad.2025.102833
+    what: >-
+      2773 binary datasets (1238 systems), written for SGTE unary 5.0, plus an enriched unary file. FIRST stop for any
+      missing binary. Supplementary files mmc3.zip (datasets) and mmc4.zip (unary50_bengt.tdb). Use with
+      `tdbcombine sgte-pick`. Skip -3g files unless every other file also uses 3rd-generation unaries.
+    access: open access, CC BY 4.0; download the supplementary files; cite the paper and each dataset's original assessment
+  - name: TDBDB (The Thermodynamic DataBase DataBase)
+    url: https://avdwgroup.engin.brown.edu
+    what: search engine over published TDB files (A. van de Walle group, Brown); links to the source article and file
+    access: search and cite; download the file from the original publisher
+  - name: NIMS Computational Phase Diagram Database (CPDDB)
+    url: https://cpddb.nims.go.jp/en/
+    what: 700+ unary, binary and higher-order TDB files from CALPHAD assessments
+    access: MatNavi registration required; scraping and bulk download prohibited; the user downloads files by hand
+  - name: NIST Materials Data Repository / NIST data
+    url: https://materialsdata.nist.gov
+    what: assessed TDB files deposited with papers (e.g. Al-Cr-Ni, Co-Al-W, Co-Al-Ni-W)
+    access: open; download allowed, respect each record's license
+  - name: Journal supplementary material
+    url: Calphad (Elsevier), Journal of Phase Equilibria and Diffusion (Springer), Acta Materialia, Journal of Alloys and Compounds, International Journal of Materials Research
+    what: TDB files published with peer-reviewed assessments
+    access: user downloads through their library; cite the DOI
+  - name: SGTE unary database (Dinsdale 1991) and SGTE binary assessments
+    url: https://www.sgte.net
+    what: lattice stabilities every assessment should share; check unary conventions against it
+    access: cite; files as distributed by the user's software or group
+  - name: Open databases distributed with pycalphad / OpenCalphad / ESPEI examples
+    url: https://github.com/pycalphad
+    what: test databases (e.g. COST507) that are known to parse cleanly
+    access: open
+experimental_data:
+  - name: ORCHID (Open Repository for CALPHAD Hypotheses, Intelligence, and Discovery)
+    url: https://data.orchid-project.org
+    what: verified experimental thermodynamic data with ESPEI-ready datasets (mostly binaries); MCP server; CC BY 4.0
+    access: open; an agent may query its MCP server
+  - name: ASM Alloy Phase Diagram Database / Springer Materials (MSIT, Landolt-Boernstein)
+    url: https://www.asminternational.org ; https://materials.springer.com
+    what: critically evaluated phase diagrams and invariant reactions
+    access: subscription; cite and let the user retrieve
+computed_data:
+  - name: ATAT (sqs2tdb, fitfc) / PhaseForge (MLIP + ATAT)
+    what: first-principles or MLIP formation energies and SQS mixing energies to fill missing subsystems
+  - name: Materials Project, OQMD, AFLOW
+    what: 0 K formation energies of compounds; endmember checks
+rules:
+  - Record which pure-element (unary) data each assessment uses (SGTE 5.0, 3rd generation, or own). Prefer SGTE 5.0 to match the SGTE binary collection; a different set needs `tdbcombine unary-correct`.
+  - Prefer a peer-reviewed assessment that ships a TDB over one rebuilt from a paper's tables.
+  - Prefer the most recent assessment that uses SGTE (1991) unaries for the elements you combine.
+  - For each candidate, record DOI, year, phases modelled, phase names and sublattice models (sigma, mu, Laves, MC).
+  - A candidate must reproduce its own published invariant reactions in pycalphad before it is used.
+  - Never mix two unary conventions for one element; tdbcombine reports unary conflicts.

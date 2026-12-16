@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tdbcombine"
+version = "0.1.0a5"
+description = "Assemble a multicomponent CALPHAD database from existing TDB files, show what is missing, and flag where results are extrapolated."
+requires-python = ">=3.9"
+dependencies = ["pycalphad>=0.11", "numpy", "matplotlib", "pyyaml"]
+
+[project.optional-dependencies]
+espei = ["espei>=0.9"]       # only for refining with your own data:  pip install -e ".[espei]"
+
+[project.scripts]
+tdbcombine = "tdbcombine.cli:main"
+
+[tool.setuptools]
+packages = ["tdbcombine"]
+
+[tool.setuptools.package-data]
+tdbcombine = ["data/*.yaml", "data/*.md"]

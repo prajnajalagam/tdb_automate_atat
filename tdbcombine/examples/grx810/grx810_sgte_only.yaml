@@ -1,0 +1,50 @@
+# GRX-810 built ONLY from the open SGTE collection (Hallstedt, Calphad 89 (2025) 102833): no other downloads needed.
+# 1) from THIS folder:
+#    tdbcombine sgte-pick --collection PATH/mmc3.zip --unary PATH/mmc4.zip --elements NI CO CR W AL NB RE TI C -o sources/sgte
+# 2) tdbcombine run grx810_sgte_only.yaml
+# Binaries only: no ternary terms (e.g. Co-Cr-Ni), so expect low confidence; compare with grx810_sgte.yaml, which adds
+# the published ternary assessments (download those per SOURCES.md).
+name: GRX810_SGTE_only
+outdir: run_sgte_only
+purpose: GRX-810 (NiCoCr + W, Re, Nb, Al, Ti, C) phase stability at 750-1450 C from SGTE binaries only
+base: [NI, CO, CR]
+solutes: [AL, W, RE, NB, TI, C]
+pairs: [NB-C, TI-C, W-C]
+sources:
+  - sources/sgte/unary50_bengt.tdb
+  - sources/sgte/CoCr-24Per.tdb
+  - sources/sgte/CoNi-24Per.tdb
+  - sources/sgte/CrNi-24Per.tdb
+  - sources/sgte/AlCo-22Wan.tdb
+  - sources/sgte/AlCr-17Wan-mod.tdb
+  - sources/sgte/AlNi-22Yan.tdb
+  - sources/sgte/CoW-19Kap.tdb
+  - sources/sgte/CrW-88Gus-LB.tdb
+  - sources/sgte/NiW-17Iso.tdb
+  - sources/sgte/CoRe-24Per.tdb
+  - sources/sgte/CrRe-24Per.tdb
+  - sources/sgte/NiRe-24Per.tdb
+  - sources/sgte/CoNb-22Wei.tdb
+  - sources/sgte/CrNb-18Jia.tdb
+  - sources/sgte/NbNi-23Sun.tdb
+  - sources/sgte/CoTi-24Tur.tdb
+  - sources/sgte/CrTi-24Flo.tdb
+  - sources/sgte/NiTi-22Sun.tdb
+  - sources/sgte/CoC-87Fer-LB.tdb
+  - sources/sgte/CrC-12Khv.tdb
+  - sources/sgte/NiC-22Oik.tdb
+  - sources/sgte/NbC-16Pen.tdb
+  - sources/sgte/TiC-03Fri.tdb
+  - sources/sgte/WC-93Jon-LB.tdb
+composition:
+  wt: {NI: bal, CO: 33, CR: 29, W: 3.0, RE: 1.5, NB: 0.75, AL: 0.3, TI: 0.25, C: 0.05}
+temperatures_C: {start: 750, stop: 1450, step: 50}
+# only the phases that can matter here (all 49 in the combined file need more memory than free Colab has)
+phases: [LIQUID, FCC_A1, L12_FCC, BCC_A2, BCC_B2, HCP_A3, SIGMA_D8B, DIS_SIG, MU_D85, C14_LAVES, M23C6_D84,
+         M7C3_D101, MC_SHP, NBNI3_D0A, NI3TI_D024, CO3W_D019]
+check_phases: [SIGMA_D8B, MU_D85, C14_LAVES, M23C6_D84]
+check_temperatures_C: [750, 1093]
+reference:
+  csv: fig1a_digitized.csv
+  label: Thermo-Calc TCNI8 (Smith et al. 2023)
+  phase_map: {carbide_MC: MC, liquid: LIQUID, sigma: SIGMA, mu: MU, Y2O3: Y2O3}
